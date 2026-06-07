@@ -1,30 +1,37 @@
-<!DOCTYPE html>
-<html>
-<head>
- <title>User Management</title>
-</head>
-<body>
+@extends('layouts.app')
 
- <h1>Data Mahasiswa</h1>
+@section('content')
 
- <table border="1" cellpadding="10">
- <tr>
- <th>Nama</th>
- <th>NPM</th>
- <th>Jurusan</th>
- <th>Prodi</th>
- </tr>
+<div class="container mt-5">
 
- @foreach($users as $user)
- <tr>
-<td>{{ $user['nama'] }}</td>
- <td>{{ $user['npm'] }}</td>
- <td>{{ $user['jurusan'] }}</td>
- <td>{{ $user['prodi'] }}</td>
- </tr>
- @endforeach
+    <h1>User Management</h1>
 
- </table>
+    <a href="{{ route('user-management.create') }}" class="btn btn-primary mb-3">
+        Tambah User
+    </a>
 
-</body>
-</html>
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nama</th>
+                <th>NPM</th>
+                <th>Kelas</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach ($users as $user)
+            <tr>
+                <td>{{ $user->id }}</td>
+                <td>{{ $user->nama }}</td>
+                <td>{{ $user->npm }}</td>
+                <td>{{ $user->nama_kelas }}</td>
+            </tr>
+            @endforeach
+        </tbody>
+    </table>
+
+</div>
+
+@endsection

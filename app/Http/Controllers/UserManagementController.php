@@ -2,39 +2,48 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Kelas;
+use App\Models\UserModel;
 use Illuminate\Http\Request;
 
 class UserManagementController extends Controller
 {
-  public function index()
-  {
-  $users = [
-  [
-  'nama' => 'Raf Annur',
-  'npm' => '2407051025',
-  'jurusan' => 'Ilmu Komputer',
-  'prodi' => 'D3 Manajemen Informatika'
-  ],
-  [
-  'nama' => 'Raf Annur',
-  'npm' => '2407051025',
-  'jurusan' => 'Ilmu Komputer',
-  'prodi' => 'S1 Ilmu Komputer'
-  ],
-  [
-  'nama' => 'Raf Annur',
-  'npm' => '2407051025',
-  'jurusan' => 'Ilmu Komputer',
-  'prodi' => 'S1 Teknologi Informasi'
-  ],
-  [
-  'nama' => 'Raf Annur',
-  'npm' => '2407051025',
-  'jurusan' => 'Ilmu Komputer',
-  'prodi' => 'S1 Teknologi Informasi'
-  ]
-  ];
+    public $userModel;
+    public $kelasModel;
 
-  return view('user-management', compact('users'));
-  }
+    public function __construct()
+    {
+        $this->userModel = new UserModel();
+        $this->kelasModel = new Kelas();
+    }
+
+    public function index()
+    {
+        $users = $this->userModel->getUser();
+
+        return view('user-management', compact('users'));
+    }
+
+    public function create()
+    {
+        $kelas = $this->kelasModel->getKelas();
+
+        $data = [
+            'judul' => 'Tambah User',
+            'kelas' => $kelas
+        ];
+
+        return view('user-management-create', $data);
+    }
+
+    public function store(Request $request)
+    {
+        $this->userModel->create([
+            'nama' => $request->nama,
+            'npm' => $request->npm,
+            'kelas_id' => $request->kelas_id
+        ]);
+
+        return redirect()->route('user-management.index');
+    }
 }
