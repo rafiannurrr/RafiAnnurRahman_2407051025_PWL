@@ -20,20 +20,16 @@ class UserManagementController extends Controller
     public function index()
     {
         $users = $this->userModel->getUser();
+        $kelas = $this->kelasModel->getKelas();
 
-        return view('user-management', compact('users'));
+        return view('user-management', compact('users', 'kelas'));
     }
 
     public function create()
     {
         $kelas = $this->kelasModel->getKelas();
 
-        $data = [
-            'judul' => 'Tambah User',
-            'kelas' => $kelas
-        ];
-
-        return view('user-management-create', $data);
+        return view('user-management-create', compact('kelas'));
     }
 
     public function store(Request $request)
@@ -43,6 +39,28 @@ class UserManagementController extends Controller
             'npm' => $request->npm,
             'kelas_id' => $request->kelas_id
         ]);
+
+        return redirect()->route('user-management.index');
+    }
+
+    public function update(Request $request, $id)
+    {
+        $user = UserModel::findOrFail($id);
+
+        $user->update([
+            'nama' => $request->nama,
+            'npm' => $request->npm,
+            'kelas_id' => $request->kelas_id
+        ]);
+
+        return redirect()->route('user-management.index');
+    }
+
+    public function destroy($id)
+    {
+        $user = UserModel::findOrFail($id);
+
+        $user->delete();
 
         return redirect()->route('user-management.index');
     }
